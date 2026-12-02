@@ -545,6 +545,8 @@ Thank you,
       $$('[data-lang]', card).forEach(b=>b.classList.toggle('on', b===tab));
       const pre = $('.pcard-body', card);
       pre.dataset.lang = tab.dataset.lang;
+      const copyBtn = $('[data-copy]', card);
+      if(copyBtn) copyBtn.textContent = tab.dataset.lang === 'kr' ? '국문 복사' : '영문 복사';
       paint();
       return;
     }
