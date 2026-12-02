@@ -291,10 +291,11 @@
     const up = $('#sUp');
     if(n && calc.inBudget === 0 && state.budget < 3000){
       const cheapest = totalUSD(calc.list[0]);
-      const need = Math.ceil(krw(cheapest)/10000);
+      const need = Math.min(3000, Math.ceil(krw(cheapest)/10000/25)*25);
+      const counted = calc.list.filter(r=>krw(totalUSD(r))<=need*10000).length;
       up.hidden = false;
-      up.textContent = '예산 ₩' + need.toLocaleString('ko-KR') + '만이면 ' + calc.list.filter(r=>krw(totalUSD(r))<=need*10000).length + '곳';
-      up.onclick = ()=>{ state.budget = Math.min(3000, Math.ceil(need/25)*25); $('#budget').value = state.budget; syncBudgetLabel(); render(); };
+      up.textContent = '예산 ₩' + need.toLocaleString('ko-KR') + '만이면 ' + counted + '곳';
+      up.onclick = ()=>{ state.budget = need; $('#budget').value = state.budget; syncBudgetLabel(); state.shown = 14; render(); };
     } else {
       up.hidden = true;
     }
