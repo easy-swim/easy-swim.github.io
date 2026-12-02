@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>몰디브 리조트 무료 견적기 | 이지스윔</title>
+<meta name="description" content="2월·7월 4박 공홈 실측가로 몰디브 98곳을 조건별로 걸러 예상 총액을 바로 계산합니다. 시즌·박수·객실·식사·이동수단·예산으로 정렬하고 견적 요약을 원클릭 복사. 전부 무료.">
+<meta property="og:title" content="몰디브 리조트 무료 견적기 | 이지스윔">
+<meta property="og:description" content="98곳 4박 실측가로 내 조건·예산 안에 드는 섬만 골라 예상 총액을 계산합니다.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b3b3c">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/app.css">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="이지스윔 견적기">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b3b3c'/%3E%3Cpath d='M10 40c6 0 6-6 12-6s6 6 12 6 6-6 12-6 6 6 8 6' stroke='%2378dcc8' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a href="../" class="brand"><span class="dot">sw</span><span>이지스윔<small>@easyswim__</small></span></a>
+    <nav class="topnav">
+      <a href="../">홈</a>
+      <a href="./" class="on">견적기</a>
+      <a href="../prompts/">견적 자료실</a>
+      <a href="../swimwear/">수영복</a>
+      <a href="../fitting/">피팅기</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero app-hero">
+    <div class="wrap hero-in">
+      <div class="eyebrow">Maldives Quote Builder</div>
+      <h1>예산 안에 드는 섬만,<br><strong>바로 봅니다</strong>.</h1>
+      <p class="lead">몰디브 98곳을 공식 홈페이지 예약엔진에서 직접 조회한 2월·7월 4박 실측가로 계산합니다. 시즌·박수·객실·식사·이동수단을 고르면 예상 총액 순으로 줄을 세워 드려요.</p>
+      <div class="hero-meta">
+        <span>98곳 전수 조회</span>
+        <span>2월 · 7월 4박 실측</span>
+        <span>세금 별도도 숨기지 않음</span>
+        <span>전부 무료</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="builder qbuilder">
+      <div class="builder-head">
+        <h2>내 조건 넣기</h2>
+        <span class="live" id="liveBadge">실시간 계산</span>
+      </div>
+      <div class="builder-body">
+
+        <div class="qfield">
+          <label>시즌 <span class="hint">2027년 2월 · 7월 실측</span></label>
+          <div class="seg" id="segSeason">
+            <button data-v="feb" class="on">2월 성수기<small>2/21~25 4박</small></button>
+            <button data-v="jul">7월 비수기<small>7/18~22 4박</small></button>
+          </div>
+        </div>
+
+        <div class="qfield">
+          <label>숙박 일수 <span class="hint">3~10박</span></label>
+          <div class="srow">
+            <input type="range" id="nights" min="3" max="10" step="1" value="4">
+            <div class="sval" id="nightsVal">4박<small>4박 실측 기준</small></div>
+          </div>
+          <div class="hint" style="font-size:10.5px;color:#8a9b94;line-height:1.6">4박 실측가를 박수로 나눠 곱한 <b>비례 추산</b>입니다. 3박·5박 실제 요금은 공홈 재조회가 필요해요.</div>
+        </div>
+
+        <div class="qfield">
+          <label>객실 기준 <span class="hint">실측 최저~최고 객실</span></label>
+          <div class="seg" id="segRoom">
+            <button data-v="value" class="on">가성비<small>최저 객실</small></button>
+            <button data-v="avg">평균<small>중간값</small></button>
+            <button data-v="premium">프리미엄<small>상위 객실</small></button>
+          </div>
+        </div>
+
+        <div class="qrow2">
+          <div class="qfield">
+            <label>식사 플랜</label>
+            <div class="chips" id="chipsMeal">
+              <button data-v="all" class="on">전체</button>
+              <button data-v="BB">BB 조식</button>
+              <button data-v="HB">HB 반식</button>
+              <button data-v="FB">FB 3식</button>
+              <button data-v="AI">AI 올인</button>
+            </div>
+          </div>
+          <div class="qfield">
+            <label>이동수단</label>
+            <div class="chips" id="chipsTransfer">
+              <button data-v="all" class="on">전체</button>
+              <button data-v="스피드보트">스피드보트</button>
+              <button data-v="수상비행기">수상비행기</button>
+              <button data-v="국내선+보트">국내선</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="qfield">
+          <label>라군·수중환경</label>
+          <div class="chips" id="chipsType">
+            <button data-v="all" class="on">전체</button>
+            <button data-v="라군형">라군형</button>
+            <button data-v="반반형">반반형</button>
+            <button data-v="수중형">수중형</button>
+          </div>
+        </div>
+
+        <div class="qfield">
+          <label>예산 상한 <span class="hint">2인 총액 기준</span></label>
+          <div class="srow">
+            <input type="range" id="budget" min="150" max="3000" step="25" value="1200">
+            <div class="sval" id="budgetVal">₩1,200만<small>약 $8,571</small></div>
+          </div>
+        </div>
+
+        <div class="qfield" style="max-width:220px">
+          <label>환율 <span class="hint">원/USD</span></label>
+          <div class="srow" style="gap:6px">
+            <span style="font-size:13px;font-weight:800;color:#5b6f68">₩</span>
+            <input type="number" id="fx" min="1100" max="1800" step="10" value="1400"
+              style="width:100%;border:1px solid #e1eae4;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;background:#fcfdfc;outline:none">
+            <span style="font-size:11px;color:#8a9b94;font-weight:700">/USD</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="qsummary" id="qsummary">
+      <div>
+        <div class="big"><b id="sIn">0</b>곳이 예산 안</div>
+        <div class="sub" id="sSub">조건을 고르면 바로 계산합니다.</div>
+      </div>
+      <button class="up" id="sUp" hidden></button>
+    </div>
+
+    <div class="qlist" id="qlist"></div>
+    <button class="qmore" id="qmore" hidden>더 보기</button>
+
+    <div class="note" style="margin-top:22px">
+      <b>금액 읽는 법</b> — 총액은 성인 2인 1실 <b>객실 요금</b>입니다. 4박 공홈 실측가를 박수로 비례 계산한 추산이라 실제 예약 금액과 다를 수 있어요. 리조트별로 세금·봉사료 포함 여부가 달라 <b>세금 별도</b>·<b>별도 확인 필요</b>를 카드에 그대로 적었고, <b>트랜스퍼(왕복 보트·수상비행기)</b>는 대부분 별도입니다. 예약 전 공홈에서 다시 확인하세요.
+    </div>
+
+    <p class="pwa-line" style="margin-top:14px">📱 <b>iPhone 사파리에서 [공유 → 홈 화면에 추가]</b>로 앱처럼 쓸 수 있어요.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fl">
+      <a href="../">홈</a>
+      <a href="./">견적기</a>
+      <a href="../prompts/">견적 자료실</a>
+      <a href="../swimwear/">수영복</a>
+      <a href="../fitting/">피팅기</a>
+      <a href="https://easy-swim.github.io/maldives/">몰디브 98곳</a>
+    </div>
+    <div>이지스윔 · @easyswim__ · 가격은 2026-11-19~24 공홈 예약엔진 조회값(2027-02-21~25 · 2027-07-18~22, 성인 2인 1실) 기준입니다. 예약을 대행하지 않습니다.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">복사했어요</div>
+
+<script src="./data.js"></script>
+<script>
+(function(){
+  'use strict';
+  const DATA = window.MALDIVES_DATA;
+  const RESORTS = DATA.resorts;
+  const STAYS = DATA.meta.stays || '';
+
+  const state = {
+    season:'feb', nights:4, room:'value',
+    meal:'all', transfer:'all', type:'all',
+    budget:1200, fx:1400, shown:14
+  };
+
+  const $ = (s)=>document.querySelector(s);
+
+  /* ---------- 분류 ---------- */
+  function mealClass(m){
+    if(!m) return null;
+    if(/AI|올인/i.test(m)) return 'AI';
+    if(/FB|Full/i.test(m)) return 'FB';
+    if(/HB/i.test(m)) return 'HB';
+    if(/BB/i.test(m)) return 'BB';
+    return null;
+  }
+  const MEAL_LABEL = {BB:'BB 조식', HB:'HB 반식', FB:'FB 3식', AI:'AI 올인'};
+  function mealShort(m){
+    const c = mealClass(m);
+    return c ? (c==='AI'?'AI 올인':c) : '식사 미표기';
+  }
+  function transferClass(r){
+    const k = r.transferKind || '';
+    if(k.indexOf('수상비행기')>=0) return '수상비행기';
+    if(k.indexOf('스피드보트')>=0) return '스피드보트';
+    if(k.indexOf('국내선')>=0) return '국내선+보트';
+    return '기타';
+  }
+  function taxChip(r){
+    if(r.tax === 'inc') return '<span class="ok">세금 포함</span>';
+    if(r.tax === 'excl') return '<span class="warn">세금 별도</span>';
+    return '<span class="warn">세금·트랜스퍼 별도 확인</span>';
+  }
+  function taxText(r){
+    if(r.tax === 'inc') return '세금 포함' + (r.greenIncluded ? ' (그린텍스 포함)' : '');
+    if(r.tax === 'excl') return '세금·봉사료 별도' + (r.greenIncluded ? ' (그린텍스 포함)' : '');
+    return '세금·트랜스퍼 별도 확인 필요';
+  }
+
+  /* ---------- 가격 ---------- */
+  function roomBase(r){
+    const arr = state.season === 'feb' ? r.feb : r.jul;
+    if(!arr || !arr.length) return null;
+    const lo = arr[0], hi = arr.length>1 ? arr[1] : arr[0];
+    if(state.room === 'premium') return hi;
+    if(state.room === 'avg') return Math.round((lo+hi)/2);
+    return lo;
+  }
+  function roomLabel(){
+    return state.room==='premium' ? '상위 객실' : state.room==='avg' ? '중간 객실' : '최저 객실';
+  }
+  function totalUSD(r){
+    const base = roomBase(r);
+    if(base==null) return null;
+    return Math.round(base / 4 * state.nights);
+  }
+  function krw(usd){ return Math.round(usd * state.fx); }
+  function fmtKRW(amount){
+    if(amount >= 100000000){
+      const eok = amount/100000000;
+      return '₩' + (Math.round(eok*10)/10).toString().replace(/\.0$/,'') + '억';
+    }
+    return '₩' + Math.round(amount/10000).toLocaleString('ko-KR') + '만';
+  }
+  function fmtUSD(usd){ return '$' + Math.round(usd).toLocaleString('en-US'); }
+  function seasonName(){ return state.season==='feb' ? '2월 성수기' : '7월 비수기'; }
+  function seasonStay(){
+    const parts = String(STAYS).split(' · ');
+    return parts[state.season==='feb' ? 0 : 1] || parts[0] || '';
+  }
+
+  /* ---------- 필터 ---------- */
+  function passFilters(r, withBudget){
+    if(state.meal !== 'all' && mealClass(r.meal) !== state.meal) return false;
+    if(state.transfer !== 'all' && transferClass(r) !== state.transfer) return false;
+    if(state.type !== 'all' && r.type !== state.type) return false;
+    if(withBudget && state.budget < 3000){
+      const t = totalUSD(r);
+      if(t==null) return false;
+      if(krw(t) > state.budget * 10000) return false;
+    }
+    return true;
+  }
+
+  function compute(){
+    const priced = [], noPrice = 0;
+    for(const r of RESORTS){
+      if(!passFilters(r, false)) continue;
+      if(totalUSD(r)==null){ continue; }
+      priced.push(r);
+    }
+    // 시즌 가격 미확보(다른 필터는 통과)
+    const missing = RESORTS.filter(r => passFilters(r,false) && totalUSD(r)==null).length;
+    priced.sort((a,b)=> totalUSD(a)-totalUSD(b) || a.ko.localeCompare(b.ko,'ko'));
+    const inBudget = state.budget >= 3000 ? priced.length : priced.filter(r => krw(totalUSD(r)) <= state.budget*10000).length;
+    return {list:priced, inBudget, missing};
+  }
+
+  /* ---------- 요약 ---------- */
+  function renderSummary(calc){
+    const n = calc.list.length;
+    $('#sIn').textContent = calc.inBudget;
+    const min = n ? totalUSD(calc.list[0]) : null;
+    let sub = n
+      ? '조건 충족 ' + n + '곳 · 최저 2인 ' + fmtKRW(krw(min)) + ' · ' + seasonName() + ' ' + state.nights + '박'
+      : '조건에 맞는 리조트가 없어요. 필터를 조금 풀어보세요.';
+    if(n && calc.missing) sub += ' · 가격 미확보 ' + calc.missing + '곳 제외';
+    $('#sSub').textContent = sub;
+
+    const up = $('#sUp');
+    if(n && calc.inBudget === 0 && state.budget < 3000){
+      const cheapest = totalUSD(calc.list[0]);
+      const need = Math.ceil(krw(cheapest)/10000);
+      up.hidden = false;
+      up.textContent = '예산 ₩' + need.toLocaleString('ko-KR') + '만이면 ' + calc.list.filter(r=>krw(totalUSD(r))<=need*10000).length + '곳';
+      up.onclick = ()=>{ state.budget = Math.min(3000, Math.ceil(need/25)*25); $('#budget').value = state.budget; syncBudgetLabel(); render(); };
+    } else {
+      up.hidden = true;
+    }
+  }
+
+  /* ---------- 카드 ---------- */
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  function cardHTML(r, i){
+    const usd = totalUSD(r);
+    const over = state.budget < 3000 && krw(usd) > state.budget*10000;
+    const img = r.img ? 'https://easy-swim.github.io/maldives/' + r.img : '';
+    const initial = (r.ko||'?').trim().charAt(0);
+    const tclass = transferClass(r);
+    return '<article class="qcard' + (over?' over':'') + '" data-id="' + r.id + '">'
+      + '<div class="qthumb"><span class="ph">' + esc(initial) + '</span>'
+        + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" onerror="this.remove()">' : '')
+        + '<span class="rk">' + (i+1) + '</span></div>'
+      + '<div class="qbody">'
+        + '<div class="qtop"><h3>' + esc(r.ko) + (r.en ? '<small>' + esc(r.en) + '</small>' : '') + '</h3>'
+          + '<div class="qprice"><b>' + fmtKRW(krw(usd)) + '</b><span>' + fmtUSD(usd) + ' · 2인</span></div></div>'
+        + '<div class="qmeta"><span>' + esc(r.atoll) + '</span><span>' + esc(tclass==='국내선+보트'?'국내선+보트':tclass) + '</span>'
+          + '<span title="' + esc(r.meal||'') + '">' + mealShort(r.meal) + '</span>' + taxChip(r) + '</div>'
+        + '<p class="qline">' + esc(r.line) + '</p>'
+        + '<div class="qper">1인 ' + fmtKRW(krw(usd)/2) + ' · ' + state.nights + '박 · ' + roomLabel() + ' 기준</div>'
+        + '<div class="qacts">'
+          + '<button class="copy" data-copy="' + r.id + '">견적 요약 복사</button>'
+          + '<a href="https://easy-swim.github.io/maldives/" target="_blank" rel="noopener">비교 사이트</a>'
+          + '<a href="../prompts/">문의 문안</a>'
+        + '</div>'
+      + '</div></article>';
+  }
+
+  function renderList(calc){
+    const list = calc.list;
+    const box = $('#qlist');
+    const more = $('#qmore');
+    if(!list.length){
+      box.innerHTML = '<div class="qempty"><b>조건에 맞는 리조트가 없습니다.</b><br>식사·이동수단·환경 필터를 하나씩 풀어보세요.</div>';
+      more.hidden = true;
+      return;
+    }
+    const slice = list.slice(0, state.shown);
+    box.innerHTML = slice.map((r,i)=>cardHTML(r,i)).join('');
+    if(list.length > state.shown){
+      more.hidden = false;
+      more.textContent = '더 보기 (' + (list.length - state.shown) + '곳 남음)';
+    } else {
+      more.hidden = true;
+    }
+    document.querySelector('.qsummary').classList.toggle('has', state.shown>0);
+  }
+
+  /* ---------- 복사 ---------- */
+  function copyText(text){
+    const done = ()=>{ const t=$('#toast'); t.textContent='견적 요약을 복사했어요'; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1600); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(()=>legacyCopy(text,done));
+    } else legacyCopy(text,done);
+  }
+  function legacyCopy(text, done){
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+    try{ document.execCommand('copy'); done(); }catch(e){ alert('복사가 막혔어요. 길게 눌러 직접 복사해 주세요.'); }
+    ta.remove();
+  }
+
+  function quoteText(r){
+    const usd = totalUSD(r);
+    const lines = [];
+    lines.push('[이지스윔 몰디브 견적 메모]');
+    lines.push('');
+    lines.push('· 조건: ' + seasonName() + ' / ' + state.nights + '박 / ' + roomLabel() + ' / ' + mealShort(r.meal) + ' / ' + (transferClass(r)==='국내선+보트'?'국내선+보트':transferClass(r)) + ' / 예산 ' + (state.budget>=3000?'제한 없음':fmtKRW(state.budget*10000)));
+    lines.push('· 리조트: ' + r.ko + (r.en ? ' (' + r.en + ')' : ''));
+    lines.push('· 위치·이동: ' + r.atoll + ' · ' + (r.transfer || transferClass(r)));
+    lines.push('· 식사: ' + (r.meal || '미표기'));
+    lines.push('· 세금: ' + taxText(r));
+    lines.push('· 예상 총액: 2인 ' + fmtUSD(usd) + ' (' + '₩' + krw(usd).toLocaleString('ko-KR') + ') / 1인 ' + fmtUSD(usd/2));
+    if(r.line) lines.push('· 한 줄: ' + r.line);
+    lines.push('');
+    lines.push('※ ' + seasonStay() + ' 4박 공홈 실측가(' + roomLabel() + ')를 ' + state.nights + '박으로 비례 계산한 추산입니다.');
+    lines.push('   실제 요금·세금·트랜스퍼는 예약 시점 공홈에서 확인하세요.');
+    lines.push('※ 98곳 비교: https://easy-swim.github.io/maldives/');
+    return lines.join('\n');
+  }
+
+  /* ---------- 렌더 ---------- */
+  function render(){
+    const calc = compute();
+    renderSummary(calc);
+    renderList(calc);
+  }
+
+  /* ---------- 컨트롤 ---------- */
+  function segInit(id, key, cb){
+    const box = $(id);
+    box.addEventListener('click', (e)=>{
+      const b = e.target.closest('button'); if(!b) return;
+      Array.from(box.children).forEach(x=>x.classList.toggle('on', x===b));
+      state[key] = b.dataset.v;
+      state.shown = 14;
+      render();
+      if(cb) cb();
+    });
+  }
+  function chipsInit(id, key){
+    const box = $(id);
+    box.addEventListener('click', (e)=>{
+      const b = e.target.closest('button'); if(!b) return;
+      Array.from(box.children).forEach(x=>x.classList.toggle('on', x===b));
+      state[key] = b.dataset.v;
+      state.shown = 14;
+      render();
+    });
+  }
+  function syncBudgetLabel(){
+    const v = state.budget;
+    if(v >= 3000){
+      $('#budgetVal').innerHTML = '제한 없음<small>전체 보기</small>';
+    } else {
+      $('#budgetVal').innerHTML = '₩' + v.toLocaleString('ko-KR') + '만<small>약 ' + fmtUSD(v*10000/state.fx) + '</small>';
+    }
+  }
+
+  segInit('#segSeason','season');
+  segInit('#segRoom','room');
+  chipsInit('#chipsMeal','meal');
+  chipsInit('#chipsTransfer','transfer');
+  chipsInit('#chipsType','type');
+
+  $('#nights').addEventListener('input', (e)=>{
+    state.nights = +e.target.value;
+    $('#nightsVal').innerHTML = state.nights + '박<small>4박 실측 기준</small>';
+    state.shown = 14;
+    render();
+  });
+
+  $('#budget').addEventListener('input', (e)=>{
+    state.budget = +e.target.value;
+    syncBudgetLabel();
+    state.shown = 14;
+    render();
+  });
+
+  $('#fx').addEventListener('input', (e)=>{
+    const v = +e.target.value;
+    if(!v || v<500 || v>3000) return;
+    state.fx = v;
+    syncBudgetLabel();
+    render();
+  });
+
+  $('#qmore').addEventListener('click', ()=>{
+    state.shown += 14;
+    render();
+  });
+
+  $('#qlist').addEventListener('click', (e)=>{
+    const btn = e.target.closest('button.copy'); if(!btn) return;
+    const id = +btn.dataset.copy;
+    const r = RESORTS.find(x=>x.id===id);
+    if(!r) return;
+    copyText(quoteText(r));
+    btn.classList.add('done'); btn.textContent = '복사됨';
+    setTimeout(()=>{ btn.classList.remove('done'); btn.textContent='견적 요약 복사'; }, 1600);
+  });
+
+  // 카드가 화면 밖에서 로드된 뒤에도 썸네일 실패 시 정리
+  $('#qlist').addEventListener('error', (e)=>{
+    if(e.target.tagName === 'IMG') e.target.remove();
+  }, true);
+
+  syncBudgetLabel();
+  render();
+})();
+</script>
+</body>
+</html>

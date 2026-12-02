@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2D 수영복 겹쳐보기 피팅기 | 이지스윔</title>
+<meta name="description" content="내 사진에 수영복을 1초 만에 겹쳐보는 무료 2D 피팅기. 사진은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다. 프리셋 8종, 내 수영복 사진 배경 투명화, 크기·회전·투명도 조절, PNG 저장.">
+<meta property="og:title" content="2D 수영복 겹쳐보기 피팅기 | 이지스윔">
+<meta property="og:description" content="사진은 기기 밖으로 나가지 않아요. 프리셋 8종 + 내 수영복 사진으로 1초 만에 겹쳐보기.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b3b3c">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/app.css">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="이지스윔 피팅기">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b3b3c'/%3E%3Cpath d='M10 40c6 0 6-6 12-6s6 6 12 6 6-6 12-6 6 6 8 6' stroke='%2378dcc8' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a href="../" class="brand"><span class="dot">sw</span><span>이지스윔<small>@easyswim__</small></span></a>
+    <nav class="topnav">
+      <a href="../">홈</a>
+      <a href="../quote/">견적기</a>
+      <a href="../prompts/">견적 자료실</a>
+      <a href="../swimwear/">수영복</a>
+      <a href="./" class="on">피팅기</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero app-hero">
+    <div class="wrap hero-in">
+      <div class="eyebrow">2D Swimwear Fitting</div>
+      <h1>내 사진에 수영복을,<br><strong>1초 만에</strong>.</h1>
+      <p class="lead">사진 올리고, 수영복 고르고, 끌어서 맞추면 끝. 업로드한 사진은 어디로도 전송되지 않고 이 브라우저 안에서만 처리됩니다.</p>
+      <div class="hero-meta">
+        <span>서버 전송 없음</span>
+        <span>프리셋 8종</span>
+        <span>내 수영복 누끼</span>
+        <span>PNG 저장</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="fitting-wrap">
+
+    <div class="privacy">
+      <span class="ic">🔒</span>
+      <span>내 사진은 외부 서버로 전송되지 않습니다 · 모든 처리는 이 기기 브라우저 안에서 끝나요.</span>
+    </div>
+
+    <div class="fit-stage" id="stageWrap">
+      <canvas id="stage" width="900" height="1200"></canvas>
+      <div class="tag"><span>2D 피팅</span><span id="tagSuit">원피스</span><span id="tagPhoto">샘플 마네킹</span></div>
+      <div class="gesthint" id="gesthint">옷을 끌어서 위치를 맞춰보세요</div>
+    </div>
+
+    <div class="fit-actions">
+      <button type="button" class="btn hold" id="btnCompare">원본 보기 <span style="font-size:11px;opacity:.75">(꾹)</span></button>
+      <button type="button" class="btn solid" id="btnSave">이미지 저장 (PNG)</button>
+    </div>
+
+    <div class="panel">
+      <h3><span class="num">1</span> 내 사진</h3>
+      <p class="sub">휴대폰 갤러리·카메라에서 바로. 사진 없이 샘플 마네킹으로도 체험할 수 있어요.</p>
+      <div class="uploadrow">
+        <button type="button" class="btn ghost" id="btnPhoto">내 사진 올리기</button>
+        <button type="button" class="btn mint" id="btnSample">샘플 마네킹</button>
+      </div>
+      <input type="file" id="filePhoto" class="file-input" accept="image/*">
+    </div>
+
+    <div class="panel">
+      <h3><span class="num">2</span> 수영복 고르기</h3>
+      <p class="sub">프리셋 8종 중에 고르거나, 쇼핑몰 캡처·실물 사진을 올려 배경을 지우고 겹쳐보세요.</p>
+      <div class="presets" id="presets"></div>
+      <div class="uploadrow" style="margin-top:10px">
+        <button type="button" class="btn mint" id="btnSuit">내 수영복 이미지 올리기</button>
+      </div>
+      <input type="file" id="fileSuit" class="file-input" accept="image/*">
+      <div class="cutwrap" id="cutwrap" hidden>
+        <div class="cutprev"><canvas id="cutprev" width="180" height="180"></canvas></div>
+        <div class="ctrl" style="flex:1">
+          <div class="lab"><span>배경 투명화 강도</span><b id="cutVal">60</b></div>
+          <div class="srow"><input type="range" id="cut" min="0" max="100" step="1" value="60"></div>
+          <div style="font-size:10px;color:#8a9b94;line-height:1.5;margin-top:2px">흰 배경이 지워질 때까지 올려보세요. 옷까지 지워지면 내리면 됩니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3><span class="num">3</span> 위치·크기 맞추기</h3>
+      <p class="sub">캔버스에서 직접 끌고, 두 손가락으로 확대·회전할 수 있어요. 슬라이더로 미세 조정.</p>
+      <div class="ctrls">
+        <div class="ctrl">
+          <div class="lab"><span>크기</span><b id="vScale">100%</b></div>
+          <div class="srow"><input type="range" id="rScale" min="20" max="220" step="1" value="100"></div>
+        </div>
+        <div class="ctrl">
+          <div class="lab"><span>회전</span><b id="vRot">0°</b></div>
+          <div class="srow"><input type="range" id="rRot" min="-180" max="180" step="1" value="0"></div>
+        </div>
+        <div class="ctrl">
+          <div class="lab"><span>투명도</span><b id="vOp">95%</b></div>
+          <div class="srow"><input type="range" id="rOp" min="20" max="100" step="1" value="95"></div>
+        </div>
+        <div class="ctrl">
+          <div class="lab"><span>가로 비율</span><b id="vRx">100%</b></div>
+          <div class="srow"><input type="range" id="rRx" min="60" max="140" step="1" value="100"></div>
+        </div>
+        <div class="ctrl">
+          <div class="lab"><span>세로 비율</span><b id="vRy">100%</b></div>
+          <div class="srow"><input type="range" id="rRy" min="60" max="140" step="1" value="100"></div>
+        </div>
+      </div>
+      <div class="uploadrow" style="margin-top:11px">
+        <button type="button" class="btn ghost" id="btnFlip">↔ 좌우 반전</button>
+        <button type="button" class="btn ghost" id="btnCenter">가운데로</button>
+        <button type="button" class="btn ghost" id="btnReset">처음 상태로</button>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:16px">
+      <b>이렇게 쓰면 편해요</b> — ① 정면 사진을 올리고 ② 쇼핑몰에서 본 수영복을 캡처해 올린 뒤 ③ 흰 배경을 지우고 ④ 크기·회전을 맞춰 저장. 실제 착용 핏과는 차이가 있으니 <b>색·비율 참고용</b>으로 봐주세요. 사진은 그 어디에도 저장되지 않습니다.
+    </div>
+
+    <p style="margin:18px 0 0">
+      <a href="../swimwear/" style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #e1eae4;border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(18,49,47,.04)">
+        <span><b style="font-size:13.5px;display:block">수영복 사이트 29곳 보러가기</b><span style="font-size:11.5px;color:#8a9b94">국내 16 · 해외 11 · 종합몰 2 · 빅사이즈 포함</span></span>
+        <span style="color:#1f7a68;font-weight:800">→</span>
+      </a>
+    </p>
+
+    <p class="pwa-line">📱 <b>iPhone 사파리에서 [공유 → 홈 화면에 추가]</b>로 앱처럼 쓸 수 있어요.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fl">
+      <a href="../">홈</a>
+      <a href="../quote/">견적기</a>
+      <a href="../prompts/">견적 자료실</a>
+      <a href="../swimwear/">수영복</a>
+      <a href="./">피팅기</a>
+    </div>
+    <div>이지스윔 · @easyswim__ · 사진은 브라우저 밖으로 나가지 않습니다. 실제 착용감과는 차이가 있습니다.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">저장 준비 중…</div>
+
+<script>
+(function(){
+  'use strict';
+  const W = 900, H = 1200;
+  const cv = document.getElementById('stage');
+  const ctx = cv.getContext('2d');
+  const $ = (s)=>document.querySelector(s);
+
+  /* =========================================================
+     수영복 프리셋 (SVG 600×800)
+     ========================================================= */
+  const TORSO = "M300,170 C258,184 214,164 180,120 C164,190 172,260 178,330 C186,400 194,450 192,500 C190,545 180,572 174,592 C210,642 258,660 300,660 C342,660 390,642 426,592 C420,572 410,545 408,500 C406,450 414,400 422,330 C428,260 436,190 420,120 C386,164 342,184 300,170 Z";
+  const HIGHCUT = "M300,170 C258,184 214,164 180,120 C164,190 172,260 178,330 C186,400 192,450 190,500 C186,536 180,552 176,566 C218,626 256,644 300,646 C344,644 382,626 424,566 C420,552 414,536 410,500 C408,450 414,400 422,330 C428,260 436,190 420,120 C386,164 342,184 300,170 Z";
+
+  function wrap(defs, body){ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">' + defs + body + '</svg>'; }
+  function sheen(){
+    return '<defs><linearGradient id="sh" x1="0" y1="0" x2="1" y2="1">'
+      + '<stop offset="0" stop-color="#fff" stop-opacity=".38"/>'
+      + '<stop offset=".55" stop-color="#fff" stop-opacity=".06"/>'
+      + '<stop offset="1" stop-color="#000" stop-opacity=".10"/></linearGradient></defs>';
+  }
+  function sheenPath(){
+    return '<path d="M205,215 C225,330 222,470 208,585 C244,600 262,596 272,590 C282,470 284,330 268,200 Z" fill="url(#sh)" opacity=".55"/>';
+  }
+
+  const PRESETS = [
+    {
+      id:'onepiece', name:'원피스', tone:'코발트 블루', base:'원피스',
+      svg: wrap(sheen() + '<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">'
+        + '<stop offset="0" stop-color="#3a78f5"/><stop offset=".55" stop-color="#1e56d6"/><stop offset="1" stop-color="#113a96"/></linearGradient></defs>',
+        '<path d="M188,132 L242,62" stroke="#1e56d6" stroke-width="24" stroke-linecap="round" fill="none"/>'
+        + '<path d="M412,132 L358,62" stroke="#1e56d6" stroke-width="24" stroke-linecap="round" fill="none"/>'
+        + '<path d="' + TORSO + '" fill="url(#g1)"/>'
+        + sheenPath()
+        + '<path d="M180,120 C214,164 258,184 300,170 C342,184 386,164 420,120" fill="none" stroke="#0f3a92" stroke-width="7" opacity=".55"/>'
+        + '<path d="M300,206 C300,330 300,470 300,600" stroke="#fff" stroke-width="3" opacity=".13"/>')
+    },
+    {
+      id:'highcut', name:'하이컷 원피스', tone:'핫핑크', base:'원피스',
+      svg: wrap(sheen() + '<defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">'
+        + '<stop offset="0" stop-color="#ff6aa2"/><stop offset=".5" stop-color="#f52a74"/><stop offset="1" stop-color="#b80f4e"/></linearGradient></defs>',
+        '<path d="M192,140 L246,68" stroke="#f52a74" stroke-width="20" stroke-linecap="round" fill="none"/>'
+        + '<path d="M408,140 L354,68" stroke="#f52a74" stroke-width="20" stroke-linecap="round" fill="none"/>'
+        + '<path d="' + HIGHCUT + '" fill="url(#g2)"/>'
+        + sheenPath()
+        + '<path d="M172,566 C216,626 256,644 300,646 C344,644 384,626 428,566" fill="none" stroke="#9e0b43" stroke-width="9" opacity=".45"/>')
+    },
+    {
+      id:'monokini', name:'모노키니', tone:'코랄 오렌지', base:'모노키니',
+      svg: wrap(sheen() + '<defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">'
+        + '<stop offset="0" stop-color="#ff9166"/><stop offset=".5" stop-color="#f2603a"/><stop offset="1" stop-color="#b93a1c"/></linearGradient></defs>',
+        '<path d="M186,146 C240,182 360,182 414,146 C424,196 408,244 300,262 C192,244 176,196 186,146 Z" fill="url(#g3)"/>'
+        + '<path d="M214,250 L286,492 L304,486 L232,244 Z" fill="#d84a26"/>'
+        + '<path d="M386,250 L314,492 L296,486 L368,244 Z" fill="#d84a26"/>'
+        + '<path d="M222,500 C258,530 342,530 378,500 C392,548 366,586 340,594 C320,600 310,606 300,610 C290,606 280,600 260,594 C234,586 208,548 222,500 Z" fill="url(#g3)"/>'
+        + '<path d="M182,140 C238,176 362,176 418,140" fill="none" stroke="#a8331a" stroke-width="7" opacity=".5"/>')
+    },
+    {
+      id:'bikini', name:'비키니', tone:'에메랄드', base:'비키니',
+      svg: wrap('<defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1">'
+        + '<stop offset="0" stop-color="#1fbd8d"/><stop offset=".55" stop-color="#0f9b6c"/><stop offset="1" stop-color="#086b4a"/></linearGradient></defs>',
+        '<path d="M300,192 C268,188 232,202 218,228 C208,258 232,286 266,286 C288,286 300,268 300,244 Z" fill="url(#g4)"/>'
+        + '<path d="M300,192 C332,188 368,202 382,228 C392,258 368,286 334,286 C312,286 300,268 300,244 Z" fill="url(#g4)"/>'
+        + '<path d="M222,224 L258,92 M378,224 L342,92" stroke="#0f9b6c" stroke-width="9" stroke-linecap="round" fill="none"/>'
+        + '<path d="M214,262 C260,278 340,278 386,262" stroke="#0f9b6c" stroke-width="11" stroke-linecap="round" fill="none"/>'
+        + '<path d="M300,268 v14" stroke="#0f9b6c" stroke-width="8" stroke-linecap="round"/>'
+        + '<path d="M232,470 C270,502 330,502 368,470 C382,522 356,570 330,582 C316,590 308,596 300,600 C292,596 284,590 270,582 C244,570 218,522 232,470 Z" fill="url(#g4)"/>'
+        + '<path d="M232,470 C220,462 212,458 204,458 M368,470 C380,462 388,458 396,458" stroke="#0f9b6c" stroke-width="8" stroke-linecap="round" fill="none"/>')
+    },
+    {
+      id:'bandeau', name:'밴도 하이웨스트', tone:'블랙', base:'투피스',
+      svg: wrap(sheen() + '<defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1">'
+        + '<stop offset="0" stop-color="#3a424c"/><stop offset=".5" stop-color="#171c22"/><stop offset="1" stop-color="#0a0d10"/></linearGradient></defs>',
+        '<path d="M176,152 C240,182 360,182 424,152 L434,218 C360,250 240,250 166,218 Z" fill="url(#g5)"/>'
+        + '<path d="M300,164 v16" stroke="#000" stroke-width="10" opacity=".6"/>'
+        + '<path d="M196,414 C250,436 350,436 404,414 C414,470 402,542 380,588 C352,608 320,614 300,614 C280,614 248,608 220,588 C198,542 186,470 196,414 Z" fill="url(#g5)"/>'
+        + '<path d="M196,414 C250,436 350,436 404,414" fill="none" stroke="#4a5560" stroke-width="7" opacity=".55"/>')
+    },
+    {
+      id:'rashguard', name:'래쉬가드', tone:'네이비·민트', base:'래쉬가드',
+      svg: wrap(sheen() + '<defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1">'
+        + '<stop offset="0" stop-color="#2c5378"/><stop offset=".55" stop-color="#1b3a5c"/><stop offset="1" stop-color="#0f2540"/></linearGradient></defs>',
+        '<path d="M186,150 C186,150 156,320 148,470 C144,548 150,620 160,672" stroke="#1b3a5c" stroke-width="62" stroke-linecap="round" fill="none"/>'
+        + '<path d="M414,150 C414,150 444,320 452,470 C456,548 450,620 440,672" stroke="#1b3a5c" stroke-width="62" stroke-linecap="round" fill="none"/>'
+        + '<path d="M186,150 L212,128 L300,128 L388,128 L414,150 C420,260 416,400 404,520 L196,520 C184,400 180,260 186,150 Z" fill="url(#g6)"/>'
+        + '<path d="M196,520 L404,520 C408,600 400,662 392,700 L336,700 C330,650 326,612 300,602 C274,612 270,650 264,700 L208,700 C200,662 192,600 196,520 Z" fill="url(#g6)"/>'
+        + '<path d="M168,210 C160,340 156,470 158,600" stroke="#4fd8bd" stroke-width="8" fill="none" opacity=".9"/>'
+        + '<path d="M432,210 C440,340 444,470 442,600" stroke="#4fd8bd" stroke-width="8" fill="none" opacity=".9"/>'
+        + '<path d="M300,128 v392" stroke="#4fd8bd" stroke-width="4" opacity=".25"/>')
+    },
+    {
+      id:'floral', name:'플라워 원피스', tone:'아이보리·핑크', base:'원피스',
+      svg: wrap('<defs><pattern id="fl" width="64" height="64" patternUnits="userSpaceOnUse">'
+        + '<rect width="64" height="64" fill="#fdf8f4"/>'
+        + '<circle cx="16" cy="16" r="8.5" fill="#ef5f8b" opacity=".9"/><circle cx="16" cy="16" r="3" fill="#f7c948"/>'
+        + '<circle cx="48" cy="34" r="6" fill="#289b86" opacity=".85"/><circle cx="48" cy="34" r="2" fill="#fff6d8"/>'
+        + '<circle cx="30" cy="52" r="4" fill="#ef5f8b" opacity=".55"/>'
+        + '<circle cx="4" cy="46" r="3.4" fill="#f7a1b8" opacity=".8"/>'
+        + '</pattern></defs>',
+        '<path d="M188,132 L242,62" stroke="#fdf8f4" stroke-width="24" stroke-linecap="round" fill="none"/>'
+        + '<path d="M412,132 L358,62" stroke="#fdf8f4" stroke-width="24" stroke-linecap="round" fill="none"/>'
+        + '<path d="' + TORSO + '" fill="url(#fl)"/>'
+        + '<path d="' + TORSO + '" fill="none" stroke="#e0b9b0" stroke-width="5" opacity=".6"/>'
+        + '<path d="M180,120 C214,164 258,184 300,170 C342,184 386,164 420,120" fill="none" stroke="#e8a8a0" stroke-width="10" opacity=".8"/>')
+    },
+    {
+      id:'sport', name:'스포츠 원피스', tone:'블랙·민트', base:'원피스',
+      svg: wrap(sheen() + '<defs><linearGradient id="g7" x1="0" y1="0" x2="1" y2="1">'
+        + '<stop offset="0" stop-color="#2a323b"/><stop offset=".5" stop-color="#14191f"/><stop offset="1" stop-color="#080b0e"/></linearGradient></defs>',
+        '<path d="' + TORSO + '" fill="url(#g7)"/>'
+        + '<path d="M192,350 C200,420 196,470 190,520 C186,560 178,585 172,604 C186,612 200,618 214,622 C210,570 212,520 214,470 C216,420 214,380 208,340 Z" fill="#2fb79a"/>'
+        + '<path d="M408,350 C400,420 404,470 410,520 C414,560 422,585 428,604 C414,612 400,618 386,622 C390,570 388,520 386,470 C384,420 386,380 392,340 Z" fill="#2fb79a"/>'
+        + '<path d="M240,132 C270,104 330,104 360,132 L356,168 C330,148 270,148 244,168 Z" fill="#14191f"/>'
+        + '<path d="M300,180 v430" stroke="#2fb79a" stroke-width="5" opacity=".5"/>'
+        + sheenPath())
+    }
+  ];
+
+  const svgURL = (svg)=> 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+
+  /* =========================================================
+     상태
+     ========================================================= */
+  const tf = { x:.5, y:.444, scale:1, rot:0, flip:false, op:.95, rx:1, ry:1 };
+  let photo = null;       // {img, name}
+  let suit = null;        // {img(Image|Canvas), w, h, baseW, label}
+  let comparing = false;
+  let drag = null;
+  const pointers = new Map();
+  let gesture = null;
+
+  /* =========================================================
+     샘플 마네킹
+     ========================================================= */
+  function mirror(fn){ // x 미러 경로 헬퍼
+    return fn(1) + ' ' + fn(-1);
+  }
+
+  function bodyPath2D(){
+    const p = new Path2D();
+    p.moveTo(0, 288);
+    p.bezierCurveTo(38, 296, 66, 318, 77, 352);
+    p.bezierCurveTo(90, 386, 97, 412, 99, 442);
+    p.bezierCurveTo(101, 484, 83, 524, 75, 560);
+    p.bezierCurveTo(70, 594, 90, 628, 99, 668);
+    p.bezierCurveTo(104, 710, 92, 764, 87, 816);
+    p.bezierCurveTo(81, 882, 69, 944, 59, 1006);
+    p.lineTo(51, 1104);
+    p.bezierCurveTo(51, 1116, 45, 1122, 35, 1122);
+    p.lineTo(28, 1122);
+    p.bezierCurveTo(18, 1122, 14, 1114, 16, 1102);
+    p.lineTo(22, 1008);
+    p.bezierCurveTo(24, 950, 22, 890, 18, 836);
+    p.lineTo(8, 772);
+    p.lineTo(0, 772);
+    p.lineTo(-8, 772);
+    p.lineTo(-18, 836);
+    p.bezierCurveTo(-22, 890, -24, 950, -22, 1008);
+    p.lineTo(-16, 1102);
+    p.bezierCurveTo(-14, 1114, -18, 1122, -28, 1122);
+    p.lineTo(-35, 1122);
+    p.bezierCurveTo(-45, 1122, -51, 1116, -51, 1104);
+    p.lineTo(-59, 1006);
+    p.bezierCurveTo(-69, 944, -81, 882, -87, 816);
+    p.bezierCurveTo(-92, 764, -104, 710, -99, 668);
+    p.bezierCurveTo(-90, 628, -70, 594, -75, 560);
+    p.bezierCurveTo(-83, 524, -101, 484, -99, 442);
+    p.bezierCurveTo(-97, 412, -90, 386, -77, 352);
+    p.bezierCurveTo(-66, 318, -38, 296, 0, 288);
+    p.closePath();
+    return p;
+  }
+
+  function drawMannequin(){
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#f4f8f5');
+    g.addColorStop(.55, '#e8f2ec');
+    g.addColorStop(1, '#d8e8e0');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // 배경 원
+    const rg = ctx.createRadialGradient(W/2, H*.40, 40, W/2, H*.40, W*.48);
+    rg.addColorStop(0, 'rgba(255,255,255,.9)');
+    rg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, W, H);
+
+    // 바닥 그림자
+    ctx.save();
+    ctx.translate(W/2, 1130);
+    ctx.scale(1, .15);
+    const sh = ctx.createRadialGradient(0, 0, 20, 0, 0, 205);
+    sh.addColorStop(0, 'rgba(24,64,55,.20)');
+    sh.addColorStop(1, 'rgba(24,64,55,0)');
+    ctx.fillStyle = sh;
+    ctx.beginPath(); ctx.arc(0, 0, 205, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(W/2, 0);
+    const body = bodyPath2D();
+
+    // 피부
+    const skin = ctx.createLinearGradient(-160, 320, 160, 900);
+    skin.addColorStop(0, '#ecd7c7');
+    skin.addColorStop(.45, '#e4cdbd');
+    skin.addColorStop(1, '#cbb09e');
+    ctx.fillStyle = skin;
+    ctx.fill(body);
+    ctx.strokeStyle = 'rgba(146,106,84,.22)';
+    ctx.lineWidth = 2.5;
+    ctx.stroke(body);
+
+    // 몸통 안쪽 음영
+    ctx.save();
+    ctx.clip(body);
+    const side = ctx.createLinearGradient(-130, 0, 150, 0);
+    side.addColorStop(0, 'rgba(150,110,88,0)');
+    side.addColorStop(.62, 'rgba(150,110,88,.03)');
+    side.addColorStop(1, 'rgba(150,110,88,.16)');
+    ctx.fillStyle = side;
+    ctx.fillRect(-200, 250, 400, 900);
+    // 허리·골반 음영
+    const waist = ctx.createLinearGradient(0, 380, 0, 780);
+    waist.addColorStop(0, 'rgba(150,110,88,0)');
+    waist.addColorStop(.6, 'rgba(150,110,88,.10)');
+    waist.addColorStop(1, 'rgba(150,110,88,0)');
+    ctx.fillStyle = waist;
+    ctx.beginPath(); ctx.ellipse(0, 600, 64, 150, 0, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+
+    // 목
+    ctx.fillStyle = '#e3cbba';
+    ctx.beginPath();
+    ctx.moveTo(-30, 230); ctx.lineTo(30, 230); ctx.lineTo(33, 296);
+    ctx.bezierCurveTo(12, 308, -12, 308, -33, 296);
+    ctx.closePath(); ctx.fill();
+    // 쇄골
+    ctx.strokeStyle = 'rgba(160,120,98,.35)';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(-54, 330); ctx.quadraticCurveTo(-28, 344, -8, 336); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(54, 330); ctx.quadraticCurveTo(28, 344, 8, 336); ctx.stroke();
+
+    // 팔
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(146,106,84,.22)';
+    ctx.lineWidth = 45;
+    ctx.beginPath(); ctx.moveTo(-80, 364); ctx.bezierCurveTo(-110, 430, -122, 520, -116, 600); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(80, 364); ctx.bezierCurveTo(110, 430, 122, 520, 116, 600); ctx.stroke();
+    ctx.lineWidth = 37;
+    ctx.beginPath(); ctx.moveTo(-116, 600); ctx.lineTo(-112, 664); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(116, 600); ctx.lineTo(112, 664); ctx.stroke();
+    ctx.strokeStyle = skin;
+    ctx.lineWidth = 41;
+    ctx.beginPath(); ctx.moveTo(-80, 364); ctx.bezierCurveTo(-110, 430, -122, 520, -116, 600); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(80, 364); ctx.bezierCurveTo(110, 430, 122, 520, 116, 600); ctx.stroke();
+    ctx.lineWidth = 33;
+    ctx.beginPath(); ctx.moveTo(-116, 600); ctx.lineTo(-112, 664); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(116, 600); ctx.lineTo(112, 664); ctx.stroke();
+    // 팔과 몸통 경계
+    ctx.strokeStyle = 'rgba(150,110,88,.22)';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(-82, 396); ctx.bezierCurveTo(-96, 462, -92, 540, -84, 594); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(82, 396); ctx.bezierCurveTo(96, 462, 92, 540, 84, 594); ctx.stroke();
+
+    // 머리
+    const face = ctx.createRadialGradient(-18, 150, 10, 0, 180, 96);
+    face.addColorStop(0, '#f4e4d8');
+    face.addColorStop(.7, '#e9d3c4');
+    face.addColorStop(1, '#d9bfae');
+    ctx.fillStyle = face;
+    ctx.beginPath(); ctx.ellipse(0, 176, 70, 87, 0, 0, Math.PI*2); ctx.fill();
+
+    // 얼굴 (감은 눈 · 코 · 입)
+    ctx.strokeStyle = '#8a6653';
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(-24, 180, 10, Math.PI*0.14, Math.PI*0.86); ctx.stroke();
+    ctx.beginPath(); ctx.arc(24, 180, 10, Math.PI*0.14, Math.PI*0.86); ctx.stroke();
+    ctx.strokeStyle = 'rgba(150,110,88,.45)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(0, 194); ctx.quadraticCurveTo(4, 204, -2, 209); ctx.stroke();
+    ctx.strokeStyle = '#cf938a';
+    ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(-10, 223); ctx.quadraticCurveTo(0, 228, 10, 223); ctx.stroke();
+    ctx.fillStyle = 'rgba(200,130,120,.18)';
+    ctx.beginPath(); ctx.ellipse(-44, 205, 12, 7, 0, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(44, 205, 12, 7, 0, 0, Math.PI*2); ctx.fill();
+
+    // 귀
+    ctx.fillStyle = '#e5cdbd';
+    ctx.beginPath(); ctx.ellipse(-68, 192, 8, 13, 0, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(68, 192, 8, 13, 0, 0, Math.PI*2); ctx.fill();
+
+    // 머리카락 (얼굴선을 비워두고 옆머리까지)
+    const hair = ctx.createLinearGradient(0, 80, 0, 260);
+    hair.addColorStop(0, '#5b4a41');
+    hair.addColorStop(1, '#3f322c');
+    ctx.fillStyle = hair;
+    ctx.beginPath();
+    ctx.moveTo(-74, 176);
+    ctx.bezierCurveTo(-78, 106, -42, 74, 0, 74);
+    ctx.bezierCurveTo(42, 74, 78, 106, 74, 176);
+    ctx.bezierCurveTo(74, 214, 68, 240, 60, 258);
+    ctx.lineTo(44, 258);
+    ctx.bezierCurveTo(48, 226, 50, 198, 46, 172);
+    ctx.bezierCurveTo(36, 152, 20, 142, 0, 142);
+    ctx.bezierCurveTo(-20, 142, -36, 152, -46, 172);
+    ctx.bezierCurveTo(-50, 198, -48, 226, -44, 258);
+    ctx.lineTo(-60, 258);
+    ctx.bezierCurveTo(-68, 240, -74, 214, -74, 176);
+    ctx.closePath();
+    ctx.fill();
+    // 가르마 하이라이트
+    ctx.strokeStyle = 'rgba(255,255,255,.10)';
+    ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.moveTo(-6, 92); ctx.bezierCurveTo(-26, 110, -36, 130, -38, 152); ctx.stroke();
+
+    ctx.restore();
+  }
+
+  /* =========================================================
+     사진
+     ========================================================= */
+  function drawPhoto(){
+    const img = photo.img;
+    const s = Math.max(W / img.width, H / img.height);
+    const dw = img.width * s, dh = img.height * s;
+    ctx.fillStyle = '#e9f1ec';
+    ctx.fillRect(0, 0, W, H);
+    ctx.drawImage(img, (W - dw)/2, (H - dh)/2, dw, dh);
+  }
+
+  /* =========================================================
+     수영복 그리기
+     ========================================================= */
+  function drawSuit(){
+    if(!suit) return;
+    const iw = suit.w, ih = suit.h;
+    const bw = suit.baseW * tf.scale * tf.rx;
+    const bh = suit.baseW * (ih/iw) * tf.scale * tf.ry;
+    ctx.save();
+    ctx.globalAlpha = tf.op;
+    ctx.translate(tf.x * W, tf.y * H);
+    ctx.rotate(tf.rot * Math.PI / 180);
+    ctx.scale(tf.flip ? -1 : 1, 1);
+    ctx.drawImage(suit.img, -bw/2, -bh/2, bw, bh);
+    ctx.restore();
+  }
+
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    if(photo) drawPhoto(); else drawMannequin();
+    if(!comparing) drawSuit();
+  }
+
+  let raf = 0;
+  function queue(){ if(raf) return; raf = requestAnimationFrame(()=>{ raf = 0; draw(); }); }
+
+  /* =========================================================
+     프리셋 로드
+     ========================================================= */
+  function loadImage(src){
+    return new Promise((res, rej)=>{
+      const im = new Image();
+      im.onload = ()=>res(im);
+      im.onerror = rej;
+      im.src = src;
+    });
+  }
+
+  function setSuitFromImage(img, label, baseW){
+    suit = { img, w: img.width, h: img.height, baseW, label };
+    $('#tagSuit').textContent = label;
+    queue();
+  }
+
+  function defaultTransform(){
+    tf.x = .5; tf.y = .444; tf.scale = 1; tf.rot = 0; tf.flip = false; tf.op = .95; tf.rx = 1; tf.ry = 1;
+    syncSliders();
+  }
+
+  function presetBaseW(img){
+    // 세로로 긴 600×800 프리셋: 몸통(어깨~골반)에 맞는 크기
+    return W * 0.56;
+  }
+
+  function selectPreset(p){
+    loadImage(svgURL(p.svg)).then(img=>{
+      setSuitFromImage(img, p.name, presetBaseW(img));
+      defaultTransform();
+      document.querySelectorAll('.presets button').forEach(b=>b.classList.toggle('on', b.dataset.id === p.id));
+      hideHint();
+      toast(p.name + ' · ' + p.tone);
+    });
+  }
+
+  function buildPresets(){
+    const box = $('#presets');
+    box.innerHTML = PRESETS.map(p=>
+      '<button type="button" data-id="' + p.id + '" aria-label="' + p.name + ' ' + p.tone + '">'
+      + '<img src="' + svgURL(p.svg) + '" alt="">'
+      + '<span>' + p.name + '</span></button>'
+    ).join('');
+    box.addEventListener('click', (e)=>{
+      const b = e.target.closest('button'); if(!b) return;
+      const p = PRESETS.find(x=>x.id === b.dataset.id);
+      if(p) selectPreset(p);
+    });
+  }
+
+  /* =========================================================
+     내 수영복 누끼
+     ========================================================= */
+  let rawSuit = null; // {canvas, w, h}
+  let rawData = null;
+  let cutTimer = 0;
+
+  function loadSuitFile(file){
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      const img = new Image();
+      img.onload = ()=>{
+        const max = 1100;
+        const s = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * s);
+        c.height = Math.round(img.height * s);
+        const cx = c.getContext('2d');
+        cx.drawImage(img, 0, 0, c.width, c.height);
+        rawSuit = c;
+        rawData = cx.getImageData(0, 0, c.width, c.height);
+        $('#cutwrap').hidden = false;
+        applyCut(+$('#cut').value);
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function applyCut(threshold){
+    if(!rawSuit || !rawData) return;
+    const t = 255 - threshold * 0.55;
+    const src = rawData.data;
+    const out = new ImageData(new Uint8ClampedArray(src), rawData.width, rawData.height);
+    const d = out.data;
+    for(let i=0; i<d.length; i+=4){
+      const lum = 0.299*d[i] + 0.587*d[i+1] + 0.114*d[i+2];
+      if(lum >= t){
+        d[i+3] = 0;
+      } else if(lum >= t - 22){
+        d[i+3] = Math.round(d[i+3] * (t - lum) / 22);
+      }
+    }
+    // 잘라내기 (투명 여백 제거)
+    const w = out.width, h = out.height;
+    let minX = w, minY = h, maxX = -1, maxY = -1;
+    for(let y=0; y<h; y++){
+      for(let x=0; x<w; x++){
+        if(d[(y*w+x)*4+3] > 12){
+          if(x<minX) minX = x;
+          if(x>maxX) maxX = x;
+          if(y<minY) minY = y;
+          if(y>maxY) maxY = y;
+        }
+      }
+    }
+    if(maxX < 0){ minX = 0; minY = 0; maxX = w-1; maxY = h-1; }
+    const cw = maxX-minX+1, ch = maxY-minY+1;
+
+    const cut = document.createElement('canvas');
+    cut.width = cw; cut.height = ch;
+    cut.getContext('2d').putImageData(out, -minX, -minY);
+
+    // 미리보기
+    const pv = $('#cutprev'), pc = pv.getContext('2d');
+    pc.clearRect(0,0,pv.width,pv.height);
+    const ps = Math.min(pv.width/cw, pv.height/ch) * .92;
+    pc.drawImage(cut, (pv.width-cw*ps)/2, (pv.height-ch*ps)/2, cw*ps, ch*ps);
+
+    const baseW = Math.min(W*0.55, (H*0.42) * cw/ch);
+    suit = { img: cut, w: cw, h: ch, baseW, label: '내 수영복' };
+    $('#tagSuit').textContent = '내 수영복';
+    defaultTransform();
+    draw();
+    document.querySelectorAll('.presets button').forEach(b=>b.classList.remove('on'));
+  }
+
+  function scheduleCut(){
+    clearTimeout(cutTimer);
+    cutTimer = setTimeout(()=>{
+      applyCut(+$('#cut').value);
+      $('#cutVal').textContent = $('#cut').value;
+    }, 60);
+  }
+
+  /* =========================================================
+     슬라이더 동기화
+     ========================================================= */
+  function syncSliders(){
+    $('#rScale').value = Math.round(tf.scale * 100);
+    $('#rRot').value = Math.round(tf.rot);
+    $('#rOp').value = Math.round(tf.op * 100);
+    $('#rRx').value = Math.round(tf.rx * 100);
+    $('#rRy').value = Math.round(tf.ry * 100);
+    $('#vScale').textContent = Math.round(tf.scale * 100) + '%';
+    $('#vRot').textContent = Math.round(tf.rot) + '°';
+    $('#vOp').textContent = Math.round(tf.op * 100) + '%';
+    $('#vRx').textContent = Math.round(tf.rx * 100) + '%';
+    $('#vRy').textContent = Math.round(tf.ry * 100) + '%';
+  }
+
+  /* =========================================================
+     드래그 · 핀치
+     ========================================================= */
+  function toCanvas(e){
+    const r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H };
+  }
+
+  cv.addEventListener('pointerdown', (e)=>{
+    if(!suit) return;
+    cv.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, toCanvas(e));
+    hideHint();
+    if(pointers.size === 1){
+      drag = { start: toCanvas(e), x0: tf.x, y0: tf.y };
+    } else if(pointers.size === 2){
+      const [a, b] = Array.from(pointers.values());
+      gesture = {
+        dist0: Math.hypot(a.x-b.x, a.y-b.y),
+        ang0: Math.atan2(b.y-a.y, b.x-a.x) * 180/Math.PI,
+        s0: tf.scale, r0: tf.rot, x0: tf.x, y0: tf.y,
+        cx: (a.x+b.x)/2, cy: (a.y+b.y)/2
+      };
+      drag = null;
+    }
+  });
+
+  cv.addEventListener('pointermove', (e)=>{
+    if(!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, toCanvas(e));
+    if(pointers.size === 1 && drag){
+      const p = toCanvas(e);
+      tf.x = clamp(drag.x0 + (p.x - drag.start.x)/W, -.2, 1.2);
+      tf.y = clamp(drag.y0 + (p.y - drag.start.y)/H, -.2, 1.2);
+      queue();
+    } else if(pointers.size === 2 && gesture){
+      const [a, b] = Array.from(pointers.values());
+      const dist = Math.hypot(a.x-b.x, a.y-b.y);
+      const ang = Math.atan2(b.y-a.y, b.x-a.x) * 180/Math.PI;
+      tf.scale = clamp(gesture.s0 * (dist / Math.max(gesture.dist0,1)), .2, 2.6);
+      tf.rot = clamp(gesture.r0 + (ang - gesture.ang0), -180, 180);
+      const cx = (a.x+b.x)/2, cy = (a.y+b.y)/2;
+      tf.x = clamp(gesture.x0 + (cx - gesture.cx)/W, -.2, 1.2);
+      tf.y = clamp(gesture.y0 + (cy - gesture.cy)/H, -.2, 1.2);
+      syncSliders();
+      queue();
+    }
+  });
+
+  function endPointer(e){
+    pointers.delete(e.pointerId);
+    if(pointers.size < 2) gesture = null;
+    if(pointers.size === 1){
+      const p = Array.from(pointers.values())[0];
+      drag = { start: p, x0: tf.x, y0: tf.y };
+    } else if(pointers.size === 0){
+      drag = null;
+    }
+  }
+  cv.addEventListener('pointerup', endPointer);
+  cv.addEventListener('pointercancel', endPointer);
+  cv.addEventListener('pointerleave', (e)=>{ if(pointers.has(e.pointerId)) endPointer(e); });
+
+  cv.addEventListener('wheel', (e)=>{
+    if(!suit) return;
+    e.preventDefault();
+    tf.scale = clamp(tf.scale * (e.deltaY < 0 ? 1.06 : 0.945), .2, 2.6);
+    syncSliders(); queue();
+  }, { passive:false });
+
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+
+  /* =========================================================
+     UI 연결
+     ========================================================= */
+  function hideHint(){ const h = $('#gesthint'); if(h) h.classList.add('hide'); }
+
+  $('#rScale').addEventListener('input', (e)=>{ tf.scale = +e.target.value/100; $('#vScale').textContent = e.target.value + '%'; queue(); });
+  $('#rRot').addEventListener('input', (e)=>{ tf.rot = +e.target.value; $('#vRot').textContent = e.target.value + '°'; queue(); });
+  $('#rOp').addEventListener('input', (e)=>{ tf.op = +e.target.value/100; $('#vOp').textContent = e.target.value + '%'; queue(); });
+  $('#rRx').addEventListener('input', (e)=>{ tf.rx = +e.target.value/100; $('#vRx').textContent = e.target.value + '%'; queue(); });
+  $('#rRy').addEventListener('input', (e)=>{ tf.ry = +e.target.value/100; $('#vRy').textContent = e.target.value + '%'; queue(); });
+
+  $('#btnFlip').addEventListener('click', ()=>{ tf.flip = !tf.flip; queue(); });
+  $('#btnCenter').addEventListener('click', ()=>{ tf.x = .5; tf.y = .444; queue(); });
+  $('#btnReset').addEventListener('click', ()=>{ defaultTransform(); queue(); toast('처음 상태로 돌렸어요'); });
+
+  $('#btnPhoto').addEventListener('click', ()=> $('#filePhoto').click());
+  $('#btnSuit').addEventListener('click', ()=> $('#fileSuit').click());
+  $('#filePhoto').addEventListener('change', (e)=>{
+    const f = e.target.files && e.target.files[0]; if(!f) return;
+    const r = new FileReader();
+    r.onload = ()=>{
+      const im = new Image();
+      im.onload = ()=>{
+        photo = { img: im, name: f.name };
+        $('#tagPhoto').textContent = '내 사진';
+        draw(); hideHint();
+        toast('내 사진을 불러왔어요');
+      };
+      im.src = r.result;
+    };
+    r.readAsDataURL(f);
+  });
+  $('#btnSample').addEventListener('click', ()=>{ photo = null; $('#tagPhoto').textContent = '샘플 마네킹'; draw(); });
+  $('#fileSuit').addEventListener('change', (e)=>{
+    const f = e.target.files && e.target.files[0]; if(!f) return;
+    loadSuitFile(f);
+  });
+  $('#cut').addEventListener('input', ()=>{ $('#cutVal').textContent = $('#cut').value; scheduleCut(); });
+
+  /* 원본 비교 (꾹) */
+  const cmp = $('#btnCompare');
+  const showOrig = (on)=>{ comparing = on; cmp.classList.toggle('on', on); draw(); };
+  cmp.addEventListener('pointerdown', (e)=>{ e.preventDefault(); showOrig(true); });
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=> cmp.addEventListener(ev, ()=> showOrig(false)));
+  cmp.addEventListener('contextmenu', (e)=> e.preventDefault());
+
+  /* 저장 */
+  $('#btnSave').addEventListener('click', ()=>{
+    comparing = false; cmp.classList.remove('on');
+    draw();
+    const d = new Date(); const stamp = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); const name = 'easy-swim-fitting-' + stamp + '.png';
+    try{
+      cv.toBlob((blob)=>{
+        if(!blob){ toast('저장에 실패했어요'); return; }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(()=>URL.revokeObjectURL(url), 5000);
+        toast('이미지를 저장했어요');
+      }, 'image/png');
+    }catch(err){
+      toast('저장이 막혔어요. 이미지를 길게 눌러 저장해 주세요.');
+    }
+  });
+
+  /* 토스트 */
+  let toastT = 0;
+  function toast(msg){
+    const t = $('#toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(()=>t.classList.remove('show'), 1700);
+  }
+
+  /* 시작 */
+  buildPresets();
+  syncSliders();
+  setTimeout(hideHint, 5200);
+  loadImage(svgURL(PRESETS[0].svg)).then(img=>{
+    setSuitFromImage(img, PRESETS[0].name, presetBaseW(img));
+    defaultTransform();
+    document.querySelector('.presets button[data-id="onepiece"]').classList.add('on');
+    draw();
+  });
+  draw();
+})();
+</script>
+</body>
+</html>
