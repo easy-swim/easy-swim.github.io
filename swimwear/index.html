@@ -282,16 +282,20 @@
 
   function apply(){
     const q = $('#q').value.trim().toLowerCase();
-    let shown = 0;
+    let shown = 0, guideShown = 0;
     $$('.card', holder).forEach(el=>{
-      const okCat = (cur === 'all') || (el.dataset.cat === cur);
+      const isGuide = el.dataset.cat === 'guide';
+      const okCat = (cur === 'all') ? (!isGuide || !!q) : (el.dataset.cat === cur);
       const okQ = !q || el.dataset.search.includes(q);
       const on = okCat && okQ;
       el.style.display = on ? '' : 'none';
-      if(on) shown++;
+      if(on){ shown++; if(isGuide) guideShown++; }
     });
     $('#empty').style.display = shown ? 'none' : 'block';
-    $('#count').textContent = shown + (cur === 'guide' ? '편' : '곳');
+    const brandShown = shown - guideShown;
+    $('#count').textContent = (cur === 'guide')
+      ? guideShown + '편'
+      : (brandShown + '곳' + (guideShown ? ' + 가이드 ' + guideShown + '편' : ''));
     $('#listTitle').textContent = LABEL[cur];
     $('#listSub').textContent = q ? `"${q}" 검색 결과` : SUB[cur];
   }
