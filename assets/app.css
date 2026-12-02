@@ -175,7 +175,12 @@
 .qempty b{color:var(--ink)}
 
 /* ---------- 피팅기 ---------- */
-.fitting-wrap{max-width:560px;margin:0 auto;padding:0 14px}
+[hidden]{display:none!important}
+.fitting-wrap{max-width:560px;margin:0 auto;padding:20px 14px 0}
+@media(min-width:700px){
+  .fit-stage{max-width:440px;margin-left:auto;margin-right:auto}
+  .fit-actions{max-width:440px;margin-left:auto;margin-right:auto}
+}
 .fit-stage{
   position:relative;border-radius:18px;overflow:hidden;
   background:linear-gradient(160deg,#eef5f1,#dcebe4);
