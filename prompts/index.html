@@ -502,6 +502,7 @@ Thank you,
       const body = document.createElement('pre');
       body.className = 'pcard-body' + (c.pair ? ' en' : '');
       body.dataset.tpl = c.tpl;
+      body.dataset.pair = c.pair ? '1' : '';
       body.dataset.lang = c.pair ? 'en' : '';
       el.appendChild(body);
 
@@ -513,12 +514,17 @@ Thank you,
     holder.appendChild(el);
   });
 
+  function tplFor(key, lang, isPair){
+    const t = isPair ? T[key + (lang === 'kr' ? 'Kr' : 'En')] : T[key];
+    return t || '';
+  }
+
   function paint(){
     V = collect();
     $$('.pcard-body[data-tpl]').forEach(pre=>{
       const key = pre.dataset.tpl;
       const lang = pre.dataset.lang;
-      const tpl = lang === 'kr' ? T[key+'Kr'] : T[key];
+      const tpl = tplFor(key, lang, pre.dataset.pair === '1');
       pre.innerHTML = render(tpl, true);
       pre.classList.toggle('en', lang === 'en');
     });
@@ -554,7 +560,7 @@ Thank you,
         const pre = $('.pcard-body', card);
         const lang = pre.dataset.lang;
         const key = pre.dataset.tpl;
-        const tpl = lang === 'kr' ? T[key+'Kr'] : T[key];
+        const tpl = tplFor(key, lang, pre.dataset.pair === '1');
         text = render(tpl, false);
       }
       copy(text, btn);
