@@ -125,6 +125,11 @@ section{padding:34px 0}
 a.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift);border-color:#cfe0d6}
 .card .ico{font-size:22px;line-height:1;margin-bottom:2px}
 .card h3{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-0.03em;line-height:1.42}
+.plusmark{
+  display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:0;
+  color:#0e6b5b;background:#d8f2e8;border-radius:999px;padding:2px 7px;
+  margin-left:6px;vertical-align:2px;
+}
 .card p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.62}
 .card .go{
   margin-top:6px;font-size:12px;font-weight:700;color:var(--green);
