@@ -1,7 +1,7 @@
 {
-  "name": "이지스윔 — 몰디브·수영복 도구",
-  "short_name": "이지스윔",
-  "description": "몰디브 98곳 실측 비교, 무료 견적기, 2D 수영복 피팅기, 수영복 사이트 29곳.",
+  "name": "이지스윔 — 몰디브 도구",
+  "short_name": "몰디브 도구",
+  "description": "몰디브 98곳 실측 비교, 무료 견적기, 견적·문의 복사 자료실.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
