@@ -186,6 +186,72 @@
 .qempty{text-align:center;color:var(--faint);font-size:13px;padding:38px 10px;line-height:1.8}
 .qempty b{color:var(--ink)}
 
+/* ---------- 견적 결과 아래 수익 연결 블록 ---------- */
+.upsell{
+  margin-top:16px;border-radius:18px;padding:20px 18px;color:#fff;
+  background:linear-gradient(158deg,#0b3b3c 0%,#14504d 52%,#1f7a68 100%);
+  box-shadow:0 10px 26px rgba(11,59,60,.18);
+}
+.upsell-kicker{
+  display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;
+  color:#a9e7d6;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px;
+}
+.upsell h2{
+  font-family:'Noto Serif KR',serif;font-weight:500;font-size:18px;line-height:1.45;
+  letter-spacing:-.03em;margin:10px 0 8px;
+}
+.upsell h2 b{font-weight:700;color:#9fe3cf}
+.upsell p{margin:0;font-size:12.5px;line-height:1.72;color:rgba(255,255,255,.82)}
+.upsell p b{color:#fff;font-weight:700}
+.upsell-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px}
+.upsell-list li{
+  font-size:12px;line-height:1.55;color:rgba(255,255,255,.9);
+  padding-left:16px;position:relative;
+}
+.upsell-list li::before{
+  content:"";position:absolute;left:2px;top:7px;width:6px;height:6px;border-radius:2px;
+  background:#78dcc8;
+}
+.upsell-list b{color:#fff;font-weight:700}
+.upsell-acts{display:grid;gap:7px;margin-top:16px}
+@media(min-width:520px){.upsell-acts{grid-template-columns:1.25fr 1fr}}
+.upsell-btn{
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  border-radius:11px;padding:12px 14px;font-size:13px;font-weight:800;letter-spacing:-.02em;
+  border:1px solid rgba(255,255,255,.28);color:#fff;background:rgba(255,255,255,.08);
+  transition:background .15s ease,border-color .15s ease;
+}
+.upsell-btn.main{background:#fff;color:#0b3b3c;border-color:#fff}
+.upsell-btn:hover{background:rgba(255,255,255,.18)}
+.upsell-btn.main:hover{background:#eafaf4}
+.upsell-fine{margin:11px 0 0;font-size:10.5px;line-height:1.65;color:rgba(255,255,255,.62)}
+
+.tripblock{
+  margin-top:18px;background:var(--white);border:1px solid var(--line);border-radius:18px;
+  padding:20px 18px;box-shadow:var(--shadow);
+}
+.tb-kicker{
+  font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--green);
+  text-transform:uppercase;
+}
+.tripblock h2{
+  font-family:'Noto Serif KR',serif;font-weight:500;font-size:17px;letter-spacing:-.03em;
+  margin:6px 0 7px;color:var(--ink);
+}
+.tripblock p{margin:0;font-size:12.5px;line-height:1.72;color:var(--muted)}
+.tripblock-acts{display:grid;gap:7px;margin-top:14px}
+@media(min-width:520px){.tripblock-acts{grid-template-columns:1fr 1fr}}
+.tripblock-btn{
+  display:flex;align-items:center;justify-content:center;text-align:center;gap:6px;
+  border-radius:11px;padding:11px 12px;font-size:12.5px;font-weight:800;
+  border:1px solid var(--line);color:var(--deep);background:var(--mint-2);
+  transition:background .15s ease,border-color .15s ease;
+}
+.tripblock-btn::after{content:"↗";font-size:11px;color:var(--green)}
+.tripblock-btn:hover{background:var(--mint);border-color:#cfe0d6}
+.tripblock-fine{margin:11px 0 0;font-size:10.5px;line-height:1.65;color:var(--faint)}
+.tripblock-fine b{color:var(--muted)}
+
 .pwa-line{
   font-size:11px;color:var(--faint);line-height:1.7;margin-top:10px;
 }
