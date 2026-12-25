@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purr-fect Breeds — Bonus Color Guide</title>
+<meta name="description" content="The free bonus color guide for Purr-fect Breeds, a 50 cat breeds coloring book for adults. Six full-color examples — Bengal, Maine Coon, Persian, Ragdoll, Russian Blue and Siamese — with color names, hex codes, coloring ideas and the full 6-page PDF to download.">
+<meta property="og:title" content="Purr-fect Breeds — Bonus Color Guide">
+<meta property="og:description" content="Six full-color cat examples from Purr-fect Breeds, with color names, hex codes and coloring ideas. Free 6-page PDF download.">
+<meta property="og:image" content="https://easy-swim.github.io/purr-fect-breeds-color-guide/images/27-maine-coon.jpg">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --cream:#F7F1E3; --paper:#FFFDF7; --ink:#2B2A28; --muted:#6F6A60;
+    --jade:#1F5C4D; --red:#B5482F; --gold:#C99A3C; --line:#E4D7BF;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--cream);color:var(--ink);
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Noto Serif KR",serif;
+    line-height:1.6}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{padding:56px 0 20px;text-align:center}
+  .eyebrow{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:12px;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
+  h1{font-size:clamp(34px,6.4vw,60px);margin:0;letter-spacing:.02em;line-height:1.05}
+  .sub{font-style:italic;color:var(--muted);font-size:clamp(16px,2.4vw,20px);margin:12px 0 0}
+  .rule{width:72px;height:2px;background:var(--gold);margin:22px auto 0;border:0}
+  .intro{max-width:720px;margin:26px auto 0;font-size:17px;color:#4A3F37}
+  .intro strong{color:var(--jade)}
+  .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin:22px auto 0;
+    font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:13px;color:var(--muted)}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+  main{padding:34px 0 20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    box-shadow:0 8px 22px rgba(80,60,30,.07);display:flex;flex-direction:column}
+  .frame{position:relative;background:#fff;aspect-ratio:1/1;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .frame img{max-width:100%;max-height:100%;width:auto;height:auto;display:block}
+  .frame .num{position:absolute;top:10px;left:10px;background:rgba(247,241,227,.94);
+    color:var(--jade);border:1px solid var(--line);border-radius:999px;
+    font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:12px;font-weight:700;
+    letter-spacing:.08em;padding:3px 9px}
+  .meta{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .meta h2{font-size:21px;margin:0;line-height:1.2}
+  .meta .blurb{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+  .palette{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;margin:10px 0 0;
+    font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:11.5px;color:var(--ink)}
+  .sw-item{display:flex;align-items:center;gap:6px;min-width:0}
+  .sw{width:18px;height:18px;border-radius:4px;border:1px solid rgba(0,0,0,.12);flex:0 0 auto}
+  .sw-txt{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .sw-txt b{font-weight:600;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sw-txt code{font-size:10.5px;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace}
+  .tip{margin:10px 0 0;background:#EAF4EE;border:1px solid #CFE3D6;border-radius:10px;
+    padding:9px 11px;font-size:12.5px;color:#2F4A3C;line-height:1.45}
+  .tip b{display:block;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--jade);margin-bottom:2px}
+  .dl{display:flex;flex-direction:column;align-items:center;gap:8px;margin:30px auto 0}
+  .dl a.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--jade);color:#FFFDF7;
+    text-decoration:none;border-radius:999px;padding:15px 30px;max-width:100%;line-height:1.3;text-align:center;
+    font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:15px;font-weight:600;
+    letter-spacing:.02em;box-shadow:0 10px 24px rgba(31,92,77,.22);
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease}
+  .dl a.btn:hover{background:#184A3E;transform:translateY(-1px);box-shadow:0 14px 28px rgba(31,92,77,.28)}
+  .dl a.btn svg{width:17px;height:17px;flex:0 0 auto}
+  .dl .hint{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:12.5px;
+    color:var(--muted);letter-spacing:.03em;text-align:center}
+  .note{margin:38px auto 0;max-width:760px;background:#FFF8E8;border:1px solid var(--line);
+    border-radius:14px;padding:22px 24px;font-size:15px;color:#4A3F37}
+  .note h3{margin:0 0 8px;font-size:17px;color:var(--jade)}
+  .note p{margin:0 0 8px}
+  .note p:last-child{margin-bottom:0}
+  footer{margin-top:52px;padding:26px 0 46px;border-top:1px solid var(--line);text-align:center;
+    font-size:13px;color:var(--muted)}
+  footer .brand{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:.2em;
+    text-transform:uppercase;font-size:11px;color:var(--jade)}
+  footer a{color:var(--jade)}
+  a{color:var(--jade)}
+  @media (max-width:560px){
+    header{padding:38px 0 16px}
+    .dl{margin:24px auto 0}
+    .dl a.btn{font-size:12.5px;padding:13px 16px;gap:7px;letter-spacing:0}
+    .dl a.btn svg{width:15px;height:15px}
+    .dl .hint{font-size:11.5px;letter-spacing:0}
+    .grid{gap:18px;grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="eyebrow">Cozy Island Press · Bonus Color Guide</p>
+  <h1>Purr-fect Breeds</h1>
+  <p class="sub">50 Cat Breeds Coloring Book for Adults — six full-color examples</p>
+  <hr class="rule">
+  <p class="intro">Thank you for bringing <strong>Purr-fect Breeds</strong> home. Inside the book, all fifty cats are printed in clean black-and-white line art so you can choose every color yourself. Here you'll find the <strong>six full-color examples</strong> — Bengal, Maine Coon, Persian, Ragdoll, Russian Blue, Siamese — each with its colors, color names, hex codes and a coloring idea.</p>
+  <div class="legend">
+    <span><i class="dot" style="background:#EBC7A2"></i>Soft Ginger</span>
+    <span><i class="dot" style="background:#E7C18F"></i>Golden Tawny</span>
+    <span><i class="dot" style="background:#8FABD0"></i>Sapphire-Blue Eye</span>
+    <span><i class="dot" style="background:#E0962D"></i>Copper Eye</span>
+    <span><i class="dot" style="background:#97B27F"></i>Emerald Eye</span>
+    <span><i class="dot" style="background:#CB9A97"></i>Dusty Rose Nose</span>
+  </div>
+  <div class="dl">
+    <a class="btn" href="Purr-fect-Breeds-Color-Guide.pdf" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+      Download Full Color Guide PDF (6 pages)
+    </a>
+    <span class="hint">6 pages · 1.1 MB · or browse the six examples below</span>
+  </div>
+</header>
+
+<main>
+  <div class="grid" id="grid">
+
+    <article class="card" data-design="07">
+      <div class="frame"><span class="num">No. 07</span>
+        <img loading="lazy" width="900" height="900" src="images/07-bengal.jpg" alt="Colored example of a golden Bengal cat with dark rosettes, creamy chest and olive-green eyes"></div>
+      <div class="meta">
+        <h2>No. 07 · Bengal</h2>
+        <p class="blurb">A golden Bengal pads forward, lithe and low, with dark rosettes and marbled stripes across a tawny coat. The chin and chest fade to creamy ivory and the eyes are olive green. <em>Bengals were first bred from domestic cats and Asian leopard cats, giving their coat its rosettes.</em></p>
+        <div class="palette">
+          <div class="sw-item"><i class="sw" style="background:#EAE7E2"></i><span class="sw-txt"><b>Ivory</b><code>#EAE7E2</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#E5D7C5"></i><span class="sw-txt"><b>Sand</b><code>#E5D7C5</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#CDC3B7"></i><span class="sw-txt"><b>Pale Fawn</b><code>#CDC3B7</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#E7C18F"></i><span class="sw-txt"><b>Golden Tawny</b><code>#E7C18F</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#CA9B6A"></i><span class="sw-txt"><b>Caramel</b><code>#CA9B6A</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#8C6B4D"></i><span class="sw-txt"><b>Bronze</b><code>#8C6B4D</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#553E2C"></i><span class="sw-txt"><b>Sepia</b><code>#553E2C</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#B5ACA2"></i><span class="sw-txt"><b>Warm Grey</b><code>#B5ACA2</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#9A948B"></i><span class="sw-txt"><b>Stone Grey</b><code>#9A948B</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#7D7871"></i><span class="sw-txt"><b>Smoke</b><code>#7D7871</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#393733"></i><span class="sw-txt"><b>Charcoal</b><code>#393733</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#A1AB66"></i><span class="sw-txt"><b>Olive-Green Eye</b><code>#A1AB66</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#DF9E64"></i><span class="sw-txt"><b>Terracotta Nose</b><code>#DF9E64</code></span></div>
+        </div>
+        <p class="tip"><b>Coloring idea</b>Keep the rosettes darker than the coat — a sepia or dark umber pencil inside each ring makes the pattern look wild.</p>
+      </div>
+    </article>
+
+    <article class="card" data-design="27">
+      <div class="frame"><span class="num">No. 27</span>
+        <img loading="lazy" width="900" height="900" src="images/27-maine-coon.jpg" alt="Colored example of a fluffy ginger and cream tabby Maine Coon with sage-green eyes and a bushy tail"></div>
+      <div class="meta">
+        <h2>No. 27 · Maine Coon</h2>
+        <p class="blurb">A fluffy ginger tabby Maine Coon sits tall with tufted ears, a white bib and a plume of a tail curled beside its paws. Sage-green eyes and a soft pink nose finish the portrait. <em>The Maine Coon is one of the largest domestic cat breeds, with tufted ears and a bushy tail.</em></p>
+        <div class="palette">
+          <div class="sw-item"><i class="sw" style="background:#ECE4D8"></i><span class="sw-txt"><b>Warm Cream</b><code>#ECE4D8</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#E5D4C2"></i><span class="sw-txt"><b>Ivory</b><code>#E5D4C2</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#EBC7A2"></i><span class="sw-txt"><b>Soft Ginger</b><code>#EBC7A2</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#CFA582"></i><span class="sw-txt"><b>Apricot</b><code>#CFA582</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#CEC2B3"></i><span class="sw-txt"><b>Pampas</b><code>#CEC2B3</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#B8AD9F"></i><span class="sw-txt"><b>Warm Taupe</b><code>#B8AD9F</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#9E948A"></i><span class="sw-txt"><b>Smoky Taupe</b><code>#9E948A</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#967961"></i><span class="sw-txt"><b>Walnut</b><code>#967961</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#5A4639"></i><span class="sw-txt"><b>Deep Umber</b><code>#5A4639</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#423E3A"></i><span class="sw-txt"><b>Charcoal</b><code>#423E3A</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#CAD590"></i><span class="sw-txt"><b>Sage-Green Eye</b><code>#CAD590</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#FCBAAA"></i><span class="sw-txt"><b>Rose Nose</b><code>#FCBAAA</code></span></div>
+        </div>
+        <p class="tip"><b>Coloring idea</b>Build the tabby stripes in layers: a pale apricot base, then soft ginger, then a light umber pencil for the darker strokes.</p>
+      </div>
+    </article>
+
+    <article class="card" data-design="34">
+      <div class="frame"><span class="num">No. 34</span>
+        <img loading="lazy" width="900" height="900" src="images/34-persian.jpg" alt="Colored example of a long-haired cream Persian cat with copper-amber eyes and a plumed tail"></div>
+      <div class="meta">
+        <h2>No. 34 · Persian</h2>
+        <p class="blurb">A long-haired cream Persian sits in a cloud of silky fur — a round face, copper-amber eyes, a small rose-beige nose and a plumed tail. <em>The Persian is one of the oldest and most loved cat breeds, known for its long, silky coat.</em></p>
+        <div class="palette">
+          <div class="sw-item"><i class="sw" style="background:#EDE7D9"></i><span class="sw-txt"><b>Snow Cream</b><code>#EDE7D9</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#F0ECE1"></i><span class="sw-txt"><b>Bright Ivory</b><code>#F0ECE1</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#DED7CA"></i><span class="sw-txt"><b>Warm Pearl</b><code>#DED7CA</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#CAC3B8"></i><span class="sw-txt"><b>Champagne</b><code>#CAC3B8</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#B6B0A5"></i><span class="sw-txt"><b>Pale Stone</b><code>#B6B0A5</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#A09A91"></i><span class="sw-txt"><b>Ash Cream</b><code>#A09A91</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#858179"></i><span class="sw-txt"><b>Soft Taupe</b><code>#858179</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#66635C"></i><span class="sw-txt"><b>Shadow Grey</b><code>#66635C</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#D1A88D"></i><span class="sw-txt"><b>Rose-Beige</b><code>#D1A88D</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#E0962D"></i><span class="sw-txt"><b>Copper Eye</b><code>#E0962D</code></span></div>
+        </div>
+        <p class="tip"><b>Coloring idea</b>Leave the lightest paper untouched for highlights, and shade the curls with a pale warm grey so the coat still looks white.</p>
+      </div>
+    </article>
+
+    <article class="card" data-design="36">
+      <div class="frame"><span class="num">No. 36</span>
+        <img loading="lazy" width="900" height="900" src="images/36-ragdoll.jpg" alt="Colored example of a blue-eyed Ragdoll cat lying down with cream fur and grey-blue points and tail"></div>
+      <div class="meta">
+        <h2>No. 36 · Ragdoll</h2>
+        <p class="blurb">A blue-eyed Ragdoll lies in a relaxed sphinx pose: a creamy white body with soft grey-blue ears, mask, paws and tail. <em>Ragdolls often go limp and relaxed when picked up, which is how they got their name.</em></p>
+        <div class="palette">
+          <div class="sw-item"><i class="sw" style="background:#EFEDE6"></i><span class="sw-txt"><b>Cloud White</b><code>#EFEDE6</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#EBE6DB"></i><span class="sw-txt"><b>Soft Ivory</b><code>#EBE6DB</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#E1DAD0"></i><span class="sw-txt"><b>Cream Mist</b><code>#E1DAD0</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#CDC8C0"></i><span class="sw-txt"><b>Pearl Grey</b><code>#CDC8C0</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#B8B4AE"></i><span class="sw-txt"><b>Blue-Grey Mist</b><code>#B8B4AE</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#A09D9B"></i><span class="sw-txt"><b>Silver Taupe</b><code>#A09D9B</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#878584"></i><span class="sw-txt"><b>Slate Grey</b><code>#878584</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#696765"></i><span class="sw-txt"><b>Charcoal Point</b><code>#696765</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#716E78"></i><span class="sw-txt"><b>Dusty Violet</b><code>#716E78</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#A5D1EE"></i><span class="sw-txt"><b>Blue Eye</b><code>#A5D1EE</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#CB9A97"></i><span class="sw-txt"><b>Dusty Rose Nose</b><code>#CB9A97</code></span></div>
+        </div>
+        <p class="tip"><b>Coloring idea</b>Use cool silver greys for the points and keep the body warm ivory so the blue eyes stand out.</p>
+      </div>
+    </article>
+
+    <article class="card" data-design="38">
+      <div class="frame"><span class="num">No. 38</span>
+        <img loading="lazy" width="900" height="900" src="images/38-russian-blue.jpg" alt="Colored example of a Russian Blue cat with a silver-blue coat and emerald-green eyes"></div>
+      <div class="meta">
+        <h2>No. 38 · Russian Blue</h2>
+        <p class="blurb">A short-haired Russian Blue sits with its tail wrapped around its paws — silver-blue coat, slate-grey nose and vivid emerald-green eyes. <em>Russian Blues are famous for their silver-blue coat and emerald-green eyes.</em></p>
+        <div class="palette">
+          <div class="sw-item"><i class="sw" style="background:#DFDFE0"></i><span class="sw-txt"><b>Silver Mist</b><code>#DFDFE0</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#CAC8CC"></i><span class="sw-txt"><b>Lavender Grey</b><code>#CAC8CC</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#B8B7BB"></i><span class="sw-txt"><b>Russian Blue</b><code>#B8B7BB</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#A6A5AB"></i><span class="sw-txt"><b>Blue Slate</b><code>#A6A5AB</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#929197"></i><span class="sw-txt"><b>Steel Grey</b><code>#929197</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#7A7980"></i><span class="sw-txt"><b>Slate</b><code>#7A7980</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#5F5F64"></i><span class="sw-txt"><b>Deep Slate</b><code>#5F5F64</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#3B3B3D"></i><span class="sw-txt"><b>Charcoal</b><code>#3B3B3D</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#97B27F"></i><span class="sw-txt"><b>Emerald Eye</b><code>#97B27F</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#6D815E"></i><span class="sw-txt"><b>Moss Eye</b><code>#6D815E</code></span></div>
+        </div>
+        <p class="tip"><b>Coloring idea</b>Layer cool grey and lavender-grey strokes and leave slivers of white paper showing for the silvery sheen.</p>
+      </div>
+    </article>
+
+    <article class="card" data-design="43">
+      <div class="frame"><span class="num">No. 43</span>
+        <img loading="lazy" width="900" height="900" src="images/43-siamese.jpg" alt="Colored example of a seal-point Siamese cat with a cream body, chocolate points and blue eyes"></div>
+      <div class="meta">
+        <h2>No. 43 · Siamese</h2>
+        <p class="blurb">A sleek seal-point Siamese sits upright: pale warm cream body, deep chocolate ears, mask, paws and tail, and bright sapphire-blue eyes. <em>Siamese cats come from Thailand and are known for their blue eyes and pointed coat.</em></p>
+        <div class="palette">
+          <div class="sw-item"><i class="sw" style="background:#EFE6D5"></i><span class="sw-txt"><b>Porcelain</b><code>#EFE6D5</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#E7D9C5"></i><span class="sw-txt"><b>Ivory Cream</b><code>#E7D9C5</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#D6C9B7"></i><span class="sw-txt"><b>Oat</b><code>#D6C9B7</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#C7AF99"></i><span class="sw-txt"><b>Warm Linen</b><code>#C7AF99</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#C3B6A7"></i><span class="sw-txt"><b>Taupe</b><code>#C3B6A7</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#AB9F92"></i><span class="sw-txt"><b>Fawn</b><code>#AB9F92</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#9A8370"></i><span class="sw-txt"><b>Cocoa</b><code>#9A8370</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#715C4E"></i><span class="sw-txt"><b>Seal Brown</b><code>#715C4E</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#49392F"></i><span class="sw-txt"><b>Espresso</b><code>#49392F</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#898077"></i><span class="sw-txt"><b>Soft Grey</b><code>#898077</code></span></div>
+          <div class="sw-item"><i class="sw" style="background:#8FABD0"></i><span class="sw-txt"><b>Sapphire-Blue Eye</b><code>#8FABD0</code></span></div>
+        </div>
+        <p class="tip"><b>Coloring idea</b>Color the cream body first in very light layers, then deepen the points last so the mask and tail stay rich.</p>
+      </div>
+    </article>
+
+  </div>
+
+  <section class="note">
+    <h3>How to use this guide</h3>
+    <p>Every example is a suggestion, not a rule — your page can be any colors you like. If a palette catches your eye, pick a few colored pencils or markers that match, start with the largest shapes first, then add the small details like eyes, noses and whiskers.</p>
+    <p>All six colored examples are collected in the <a href="Purr-fect-Breeds-Color-Guide.pdf" download>Purr-fect Breeds Color Guide PDF</a>, so you can keep them beside you on a tablet or print them out while you color. If you use markers, slip a spare sheet behind the page to protect the next design.</p>
+  </section>
+</main>
+
+<footer>
+  <p class="brand">Cozy Island Press</p>
+  <p>Purr-fect Breeds — 50 Cat Breeds Coloring Book for Adults · 50 Designs · 8.5 × 8.5 in</p>
+  <p><a href="Purr-fect-Breeds-Color-Guide.pdf" download>Download the Color Guide PDF (6 pages)</a></p>
+  <p>© 2026 Cozy Island Press. All rights reserved.</p>
+</footer>
+</div>
+
+</body>
+</html>
